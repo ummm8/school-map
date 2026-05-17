@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
+<meta name="robots" content="noindex, nofollow">
+
 <title>우리학교 공간들</title>
 
 <style>
@@ -17,6 +19,7 @@ font-family:"Pretendard",sans-serif;
 }
 
 body{
+touch-action: manipulation;
 background:#eef2f7;
 display:flex;
 justify-content:center;
@@ -525,6 +528,82 @@ padding:12px 20px;
 border-radius:12px;
 font-size:15px;
 font-weight:700;
+}
+
+/* =========================
+CSS 맨 아래 추가
+========================= */
+
+#rotateNotice{
+display:none;
+position:fixed;
+inset:0;
+background:#111827;
+color:white;
+z-index:99999;
+
+justify-content:center;
+align-items:center;
+
+font-size:24px;
+font-weight:800;
+text-align:center;
+
+padding:40px;
+}
+
+@media screen and (max-width: 900px) and (orientation: portrait){
+
+#rotateNotice{
+display:flex;
+}
+
+.container{
+display:none;
+}
+
+}
+
+/* 모바일 가로 최적화 */
+
+@media screen and (max-width: 1100px){
+
+.container{
+width:100vw;
+height:100vh;
+border-radius:0;
+}
+
+.map{
+transform:scale(0.83);
+transform-origin:center center;
+}
+
+.floorButtons{
+right:10px;
+gap:10px;
+}
+
+.floorBtn{
+width:56px;
+height:56px;
+font-size:17px;
+border-radius:18px;
+}
+
+.header{
+padding:0 18px;
+height:72px;
+}
+
+.header h1{
+font-size:22px;
+}
+
+.guide{
+display:none;
+}
+
 }
 </style>
 </head>
@@ -1125,5 +1204,8 @@ window.addEventListener('touchend',endDrag);
 window.addEventListener('touchmove',moveDrag);
 </script>
 
+<div id="rotateNotice">
+가로 모드로 회전해주세요
+</div>
 </body>
 </html>
